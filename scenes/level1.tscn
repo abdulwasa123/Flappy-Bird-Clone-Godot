@@ -1,0 +1,249 @@
+[gd_scene load_steps=15 format=3 uid="uid://yph6h03377cj"]
+
+[ext_resource type="Script" path="res://scripts/level1.gd" id="1_a46gu"]
+[ext_resource type="PackedScene" uid="uid://cj64d2hxcyrjp" path="res://scenes/player.tscn" id="2_kh53y"]
+[ext_resource type="Texture2D" uid="uid://dmdm85tjbypgx" path="res://assets/refresh.png" id="3_0bbrl"]
+[ext_resource type="Texture2D" uid="uid://cpgms8alylswb" path="res://assets/game.png" id="4_p6t8p"]
+[ext_resource type="Texture2D" uid="uid://bgbp68as6qjl2" path="res://assets/play-button-arrowhead.png" id="5_r28gb"]
+[ext_resource type="AudioStream" uid="uid://chthvueae4bes" path="res://assets/score-sound.mp3" id="6_i5rha"]
+[ext_resource type="AudioStream" uid="uid://c0wbiwq0d17re" path="res://assets/win-sound.mp3" id="7_377s2"]
+[ext_resource type="AudioStream" uid="uid://drdlib0esgnuj" path="res://assets/lose-sfx-365579.mp3" id="8_nafns"]
+[ext_resource type="AudioStream" uid="uid://n6dysflcl0sv" path="res://assets/original_soundtrack-game-gaming-video-game-music-471936.mp3" id="9_dfui5"]
+[ext_resource type="AudioStream" uid="uid://dr4o6sib154wk" path="res://assets/flap-sound.mp3" id="10_th2kr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vhp6u"]
+font_size = 60
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ocu22"]
+font_size = 60
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mgoup"]
+font_size = 52
+font_color = Color(0, 0, 0, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_enlqc"]
+font_size = 52
+font_color = Color(1, 0, 0, 1)
+outline_size = 6
+outline_color = Color(1, 0, 0, 1)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_a46gu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.596026, 0.997775, 1, 0.705882)
+
+[node name="Player" parent="CanvasLayer" instance=ExtResource("2_kh53y")]
+
+[node name="Score" type="Label" parent="CanvasLayer" groups=["ScoreLabel"]]
+offset_left = 15.0
+offset_top = 7.0
+offset_right = 55.0
+offset_bottom = 90.0
+text = "0"
+label_settings = SubResource("LabelSettings_vhp6u")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" groups=["ProgressBar"]]
+offset_left = 91.0
+offset_top = 21.0
+offset_right = 468.0
+offset_bottom = 78.0
+step = 0.1
+
+[node name="LevelTime" type="Label" parent="CanvasLayer"]
+offset_left = 509.0
+offset_top = 9.0
+offset_right = 628.0
+offset_bottom = 92.0
+text = "00:00"
+label_settings = SubResource("LabelSettings_ocu22")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[node name="WinScreen" type="CanvasLayer" parent="." groups=["WinScreen"]]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 289.0
+offset_top = 159.0
+offset_right = -302.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.772549, 1, 0.333333)
+
+[node name="text" type="Label" parent="WinScreen/ColorRect"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 41.0
+offset_right = 536.0
+offset_bottom = 113.0
+text = "LEVEL COMPLETED!!!"
+label_settings = SubResource("LabelSettings_mgoup")
+
+[node name="RestartIcon" type="TextureButton" parent="WinScreen/ColorRect"]
+process_mode = 2
+layout_mode = 0
+offset_left = 33.0
+offset_top = 149.0
+offset_right = 545.0
+offset_bottom = 661.0
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("3_0bbrl")
+
+[node name="ContinueIcon" type="TextureButton" parent="WinScreen/ColorRect"]
+process_mode = 2
+layout_mode = 0
+offset_left = 430.0
+offset_top = 149.0
+offset_right = 942.0
+offset_bottom = 661.0
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("5_r28gb")
+
+[node name="LevelSelectIcon" type="TextureButton" parent="WinScreen/ColorRect"]
+process_mode = 2
+layout_mode = 0
+offset_left = 214.0
+offset_top = 139.0
+offset_right = 726.0
+offset_bottom = 651.0
+scale = Vector2(0.24, 0.24)
+texture_normal = ExtResource("4_p6t8p")
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen/ColorRect"]
+layout_mode = 0
+offset_right = 561.0
+offset_bottom = 8.0
+
+[node name="ColorRect4" type="ColorRect" parent="WinScreen/ColorRect"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 301.0
+offset_right = 562.0
+offset_bottom = 309.0
+
+[node name="ColorRect2" type="ColorRect" parent="WinScreen/ColorRect"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 314.0
+offset_bottom = 7.0
+rotation = 1.5708
+
+[node name="ColorRect3" type="ColorRect" parent="WinScreen/ColorRect"]
+layout_mode = 0
+offset_left = 568.0
+offset_right = 877.0
+offset_bottom = 7.0
+rotation = 1.5708
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." groups=["GameOverScreen"]]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 289.0
+offset_top = 159.0
+offset_right = -302.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.772549, 1, 0.333333)
+
+[node name="Label" type="Label" parent="GameOverScreen/ColorRect"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 41.0
+offset_right = 422.0
+offset_bottom = 113.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_enlqc")
+horizontal_alignment = 1
+
+[node name="RestartIcon" type="TextureButton" parent="GameOverScreen/ColorRect"]
+process_mode = 3
+layout_mode = 0
+offset_left = 128.0
+offset_top = 149.0
+offset_right = 640.0
+offset_bottom = 661.0
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("3_0bbrl")
+
+[node name="LevelSelectIcon" type="TextureButton" parent="GameOverScreen/ColorRect"]
+process_mode = 3
+layout_mode = 0
+offset_left = 309.0
+offset_top = 139.0
+offset_right = 821.0
+offset_bottom = 651.0
+scale = Vector2(0.24, 0.24)
+texture_normal = ExtResource("4_p6t8p")
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen/ColorRect"]
+layout_mode = 0
+offset_right = 561.0
+offset_bottom = 8.0
+
+[node name="ColorRect4" type="ColorRect" parent="GameOverScreen/ColorRect"]
+layout_mode = 0
+offset_top = 301.0
+offset_right = 561.0
+offset_bottom = 309.0
+
+[node name="ColorRect2" type="ColorRect" parent="GameOverScreen/ColorRect"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 314.0
+offset_bottom = 7.0
+rotation = 1.5708
+
+[node name="ColorRect3" type="ColorRect" parent="GameOverScreen/ColorRect"]
+layout_mode = 0
+offset_left = 568.0
+offset_right = 877.0
+offset_bottom = 7.0
+rotation = 1.5708
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_i5rha")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_377s2")
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="." groups=["Lose"]]
+stream = ExtResource("8_nafns")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." groups=["BackgroundMusic"]]
+stream = ExtResource("9_dfui5")
+volume_db = -18.738
+autoplay = true
+
+[node name="Flap" type="AudioStreamPlayer" parent="." groups=["FlapSound"]]
+stream = ExtResource("10_th2kr")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="WinScreen/ColorRect/RestartIcon" to="." method="_on_restart_icon_pressed"]
+[connection signal="pressed" from="WinScreen/ColorRect/ContinueIcon" to="." method="_on_continue_icon_pressed"]
+[connection signal="pressed" from="WinScreen/ColorRect/LevelSelectIcon" to="." method="_on_level_select_icon_pressed"]
+[connection signal="pressed" from="GameOverScreen/ColorRect/RestartIcon" to="." method="_on_restart_icon_pressed"]
+[connection signal="pressed" from="GameOverScreen/ColorRect/LevelSelectIcon" to="." method="_on_level_select_icon_pressed"]

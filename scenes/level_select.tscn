@@ -1,0 +1,109 @@
+[gd_scene load_steps=4 format=3 uid="uid://oeb2dlsuyar3"]
+
+[ext_resource type="Script" path="res://scripts/level_select.gd" id="1_lfn43"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b6q3k"]
+font_size = 80
+outline_size = 20
+outline_color = Color(0.0588235, 0.419608, 0.419608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ios02"]
+bg_color = Color(0.0588235, 0.419608, 0.419608, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lfn43")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 652.0
+color = Color(0, 0.898881, 0.90169, 1)
+
+[node name="Title" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 24.0
+offset_right = 822.0
+offset_bottom = 134.0
+text = "SELECT LEVEL"
+label_settings = SubResource("LabelSettings_b6q3k")
+
+[node name="Level1Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 153.0
+offset_top = 154.0
+offset_right = 380.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "1"
+
+[node name="Level2Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 457.0
+offset_top = 154.0
+offset_right = 684.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "2"
+
+[node name="Level3Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 753.0
+offset_top = 154.0
+offset_right = 980.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "3"
+
+[node name="Level4Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 154.0
+offset_top = 410.0
+offset_right = 381.0
+offset_bottom = 609.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "4"
+
+[node name="Level5Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 457.0
+offset_top = 410.0
+offset_right = 684.0
+offset_bottom = 609.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "5"
+
+[node name="Level6Button" type="Button" parent="Background"]
+process_mode = 3
+layout_mode = 0
+offset_left = 753.0
+offset_top = 410.0
+offset_right = 980.0
+offset_bottom = 609.0
+theme_override_font_sizes/font_size = 125
+theme_override_styles/normal = SubResource("StyleBoxFlat_ios02")
+text = "6"
+
+[connection signal="pressed" from="Background/Level1Button" to="." method="_on_level_1_button_pressed"]
+[connection signal="pressed" from="Background/Level2Button" to="." method="_on_level_2_button_pressed"]
+[connection signal="pressed" from="Background/Level3Button" to="." method="_on_level_3_button_pressed"]

@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://747ppmogb2qy"]
+
+[ext_resource type="Texture2D" uid="uid://bgbp68as6qjl2" path="res://assets/play-button-arrowhead.png" id="1_fwdbr"]
+[ext_resource type="Script" path="res://scripts/mainmenu.gd" id="1_gf1lu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ang8g"]
+font_size = 100
+outline_size = 22
+outline_color = Color(0.0588235, 0.419608, 0.419608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gvakk"]
+bg_color = Color(0.840308, 0.447583, 0.670912, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.0588235, 0.419608, 0.419608, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gf1lu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0.898039, 0.92549, 1)
+
+[node name="GameTitle" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 69.0
+offset_right = 929.0
+offset_bottom = 206.0
+text = "FLAPPY SPRINT"
+label_settings = SubResource("LabelSettings_ang8g")
+
+[node name="Button" type="Button" parent="Background"]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 287.0
+offset_right = 690.0
+offset_bottom = 486.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gvakk")
+
+[node name="PlayIcon" type="Sprite2D" parent="Background/Button"]
+position = Vector2(145.4, 96.9)
+scale = Vector2(0.2875, 0.269922)
+texture = ExtResource("1_fwdbr")
+
+[connection signal="pressed" from="Background/Button" to="." method="_on_button_pressed"]
